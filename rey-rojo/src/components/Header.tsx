@@ -11,7 +11,7 @@ export default function Header({ onCartOpen }: { onCartOpen: () => void }) {
   const { lang, toggle } = useLang();
   const txt = t[lang];
   const [mobileOpen, setMobileOpen] = useState(false);
-  const sections = ["productos", "historia", "por-que"];
+  const sections = ["productos", "puntos-de-venta", "historia", "por-que"];
   const scrollTo = (id: string) => { setMobileOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
 
   return (

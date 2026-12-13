@@ -41,7 +41,7 @@ export default function Footer() {
             <a href={txt.whatsapp} target="_blank" rel="noopener noreferrer" style={{ color: "var(--muted)", fontSize: 11, fontWeight: 500, textDecoration: "none" }}>
               {txt.contact[0]}
             </a>
-            <button>{txt.contact[1]}</button>
+            <button onClick={() => scrollTo("puntos-de-venta")}>{txt.contact[1]}</button>
           </div>
         </div>
         <div className="footer-bottom">

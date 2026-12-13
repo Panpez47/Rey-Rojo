@@ -3,7 +3,7 @@ export type Lang = "es" | "en";
 export const t = {
   es: {
     announcement: ["Hecho en México", "Chile Yahualica con historia", "Envíos a todo México"],
-    nav: ["Productos", "Nuestra historia", "Por qué Rey Rojo"],
+    nav: ["Productos", "Puntos de venta", "Nuestra historia", "Por qué Rey Rojo"],
     cart: "Tu selección",
     hero: {
       kicker: "Sabor que da identidad y propósito",
@@ -35,6 +35,13 @@ export const t = {
         { eyebrow: "Para compartir.", badge: undefined, description: "Pulpa de fruta con chilito, una combinación dulce, acidita y picosita que encanta en cada bocado." },
         { eyebrow: "Para disfrutar en cualquier momento.", badge: undefined, description: "Pulpa de fruta con chilito, una combinación dulce, acidita y picosita que encanta en cada bocado." },
       ],
+    },
+    pos: {
+      kicker: "Puntos de venta",
+      h2: ["Encuéntranos", "cerca de ti."],
+      desc: "Estos negocios ya tienen productos Rey Rojo. Visítalos y llévate el sabor del chile Yahualica.",
+      map: "Ver en el mapa",
+      foot: "¿Quieres vender Rey Rojo en tu negocio? Escríbenos por WhatsApp",
     },
     story: {
       kicker: "Nuestra historia",
@@ -92,7 +99,7 @@ export const t = {
   },
   en: {
     announcement: ["Made in Mexico", "Yahualica chili with history", "Shipping across Mexico"],
-    nav: ["Products", "Our story", "Why Rey Rojo"],
+    nav: ["Products", "Points of sale", "Our story", "Why Rey Rojo"],
     cart: "Your selection",
     hero: {
       kicker: "Flavor that gives identity and purpose",
@@ -124,6 +131,13 @@ export const t = {
         { eyebrow: "For sharing.", badge: undefined, description: "Fruit pulp with chili — a sweet, tangy, spicy combo that everyone loves in every bite." },
         { eyebrow: "Enjoy anytime.", badge: undefined, description: "Fruit pulp with chili — a sweet, tangy, spicy combo that everyone loves in every bite." },
       ],
+    },
+    pos: {
+      kicker: "Points of sale",
+      h2: ["Find us", "near you."],
+      desc: "These businesses already carry Rey Rojo products. Visit them and take home the flavor of Yahualica chili.",
+      map: "View on map",
+      foot: "Want to sell Rey Rojo at your business? Message us on WhatsApp",
     },
     story: {
       kicker: "Our story",
