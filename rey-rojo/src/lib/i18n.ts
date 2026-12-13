@@ -39,9 +39,9 @@ export const t = {
     pos: {
       kicker: "Puntos de venta",
       h2: ["Encuéntranos", "cerca de ti."],
-      desc: "Estos negocios ya tienen productos Rey Rojo. Visítalos y llévate el sabor del chile Yahualica.",
-      map: "Ver en el mapa",
-      foot: "¿Quieres vender Rey Rojo en tu negocio? Escríbenos por WhatsApp",
+      desc: "Estos negocios ya tienen productos Rey Rojo. Búscalos y llévate el sabor del chile Yahualica.",
+      count: "{n} negocios en el área de Guadalajara",
+      foot: "¿Quieres vender Rey Rojo en tu negocio?",
     },
     story: {
       kicker: "Nuestra historia",
@@ -135,9 +135,9 @@ export const t = {
     pos: {
       kicker: "Points of sale",
       h2: ["Find us", "near you."],
-      desc: "These businesses already carry Rey Rojo products. Visit them and take home the flavor of Yahualica chili.",
-      map: "View on map",
-      foot: "Want to sell Rey Rojo at your business? Message us on WhatsApp",
+      desc: "These businesses already carry Rey Rojo products. Find them and take home the flavor of Yahualica chili.",
+      count: "{n} businesses around Guadalajara",
+      foot: "Want to sell Rey Rojo at your business?",
     },
     story: {
       kicker: "Our story",
