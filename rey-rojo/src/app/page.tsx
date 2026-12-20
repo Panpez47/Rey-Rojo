@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Manifesto from "@/components/Manifesto";
 import Products from "@/components/Products";
+import PointsOfSale from "@/components/PointsOfSale";
 import Story from "@/components/Story";
 import Why from "@/components/Why";
 import Quote from "@/components/Quote";
@@ -19,6 +20,7 @@ export default function Home() {
       <Hero />
       <Manifesto />
       <Products />
+      <PointsOfSale />
       <Story />
       <Why />
       <Quote />

@@ -107,6 +107,19 @@
   .add-button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--ink); color: white; display: grid; place-items: center; transition: background .2s ease-out; }
   .add-button:hover { background: var(--red); }
   .products-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 27px; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .pos-section { background: var(--cream); }
+  .pos-marquee { overflow: hidden; padding: 12px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .pos-track { display: flex; gap: 14px; width: max-content; margin: 0; padding: 0; list-style: none; animation: pos-scroll 38s linear infinite; }
+  .pos-marquee:hover .pos-track { animation-play-state: paused; }
+  .pos-logo { flex: 0 0 auto; width: 250px; height: 150px; display: grid; place-items: center; padding: 26px 28px; background: white; border: 1px solid var(--line); transition: transform .22s ease-out, box-shadow .22s ease-out; }
+  .pos-logo:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(39,41,41,.12); }
+  .pos-logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .pos-section .products-foot { margin-top: 30px; }
+  @keyframes pos-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pos-marquee { overflow-x: auto; }
+    .pos-track { animation: none; }
+  }
   .story-section { min-height: 650px; display: grid; grid-template-columns: 50% 50%; background: var(--cream); }
   .story-photo { min-height: 610px; position: relative; background-size: cover; background-position: center; }
   .story-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -217,6 +230,8 @@
     .section { padding: 82px 0; }
     .section-head { display: block; margin-bottom: 37px; }
     .product-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+    .pos-logo { width: 190px; height: 118px; padding: 20px; }
+    .pos-section .products-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
     .story-section { display: block; }
     .story-photo { min-height: 385px; }
     .story-copy { padding: 60px 25px 70px; }
