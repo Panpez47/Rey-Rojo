@@ -311,3 +311,23 @@
 .wholesale-note .wholesale-limit { color: var(--red); font-weight: 700; font-size: 12px; }
 .wholesale-note a.button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none; }
 .wholesale-note a.text-link { text-decoration: none; }
+
+/* Sellos de la sección amarilla (Unión de Salseros y Denominación de Origen) */
+.manifesto-grid { grid-template-columns: 1.3fr 1fr 150px; gap: 56px; }
+.manifesto-side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; border-left: 1px solid rgba(39,41,41,.3); padding-left: 24px; }
+.manifesto-side .vertical-mark { border-left: 0; padding-left: 0; align-self: flex-start; }
+.manifesto-seals { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.manifesto-seals img { width: 100%; height: auto; }
+.manifesto-seals img:first-child { max-width: 96px; }
+.manifesto-seals img:last-child { max-width: 126px; }
+@media (max-width: 950px) {
+  .manifesto-grid { grid-template-columns: 1.2fr 1fr 120px; gap: 36px; }
+  .manifesto-side { padding-left: 18px; }
+}
+@media (max-width: 650px) {
+  .manifesto-grid { display: block; }
+  .manifesto-side { margin-top: 38px; border-left: 0; padding-left: 0; padding-top: 26px; border-top: 1px solid rgba(39,41,41,.3); }
+  .manifesto-seals { flex-direction: row; justify-content: flex-start; align-items: center; gap: 28px; }
+  .manifesto-seals img:first-child { max-width: 72px; }
+  .manifesto-seals img:last-child { max-width: 104px; }
+}
