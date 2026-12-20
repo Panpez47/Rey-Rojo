@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ReactNode } from "react";
-import { NEGOCIO, pendiente } from "@/lib/negocio";
+import { NEGOCIO, porRevisar } from "@/lib/negocio";
 
 export const LEGAL_LINKS = [
   { href: "/aviso-de-privacidad", label: "Aviso de privacidad" },
@@ -10,20 +10,25 @@ export const LEGAL_LINKS = [
   { href: "/envios", label: "Política de envíos" },
 ];
 
-// Muestra un dato del negocio; si aún no se completa, lo resalta para que se vea.
+// Muestra un dato del negocio; si es un texto general por revisar, lo resalta.
 export function Dato({ v }: { v: string }) {
-  return pendiente(v) ? <mark className="legal-pending">{v}</mark> : <>{v}</>;
+  return porRevisar(v) ? <mark className="legal-review">{v}</mark> : <>{v}</>;
+}
+
+// Resalta un texto general para encontrarlo fácil en la revisión.
+export function Revisar({ children }: { children: ReactNode }) {
+  return <mark className="legal-review">{children}</mark>;
 }
 
 export function Contacto() {
   return (
     <ul>
-      <li>Responsable: <Dato v={NEGOCIO.titular} /> (marca {NEGOCIO.marca}), RFC <Dato v={NEGOCIO.rfc} /></li>
-      <li>Domicilio: <Dato v={NEGOCIO.domicilio} /></li>
-      <li>Correo: <Dato v={NEGOCIO.correo} /></li>
-      <li>Teléfono: <Dato v={NEGOCIO.telefono} /></li>
+      <li>Responsable: {NEGOCIO.titular}, persona física, con la marca {NEGOCIO.marca}</li>
+      <li>Domicilio: {NEGOCIO.domicilio}</li>
+      <li>Correo: <a href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></li>
+      <li>Teléfono: {NEGOCIO.telefono}</li>
       <li>WhatsApp: <a href={NEGOCIO.whatsapp} target="_blank" rel="noopener noreferrer">escríbenos aquí</a></li>
-      <li>Horario de atención: <Dato v={NEGOCIO.horario} /></li>
+      <li>Horario de atención: {NEGOCIO.horario}</li>
     </ul>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalPage, { Dato } from "@/components/LegalPage";
+import LegalPage, { Dato, Revisar } from "@/components/LegalPage";
 import { NEGOCIO } from "@/lib/negocio";
 import { SHIPPING_COST } from "@/lib/shop-server";
 
@@ -29,9 +29,11 @@ export default function Envios() {
 
       <h2>4. Cuánto tarda</h2>
       <p>
-        Preparamos tu pedido en <Dato v={NEGOCIO.tiempoPreparacion} /> después de que se aprueba tu pago. Ya enviado,
-        llega en <Dato v={NEGOCIO.tiempoEntrega} />, según tu ubicación. Son tiempos estimados: la paquetería puede
-        tardar más en temporadas altas o en zonas de difícil acceso.
+        <Revisar>
+          Preparamos tu pedido después de que se aprueba tu pago y te avisamos cuando sale. El tiempo de entrega depende
+          de tu ubicación y de la paquetería; te compartimos la fecha estimada junto con tu número de guía.
+        </Revisar>{" "}
+        La paquetería puede tardar más en temporadas altas o en zonas de difícil acceso.
       </p>
 
       <h2>5. Paquetería y seguimiento</h2>

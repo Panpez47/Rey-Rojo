@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { useLang } from "@/contexts/LangContext";
 import { t } from "@/lib/i18n";
-import { NEGOCIO, pendiente } from "@/lib/negocio";
+import { NEGOCIO } from "@/lib/negocio";
 
 const LEGAL_LINKS = [
   { href: "/aviso-de-privacidad", label: "Aviso de privacidad", en: "Privacy notice" },
@@ -60,8 +60,8 @@ export default function Footer() {
             ))}
           </nav>
           <p>
-            {[NEGOCIO.titular, NEGOCIO.domicilio, NEGOCIO.correo, NEGOCIO.telefono].map((v, i) => (
-              <span key={i}>{i > 0 && " · "}{pendiente(v) ? <mark className="legal-pending">{v}</mark> : v}</span>
+            {[NEGOCIO.titular, NEGOCIO.domicilio, NEGOCIO.correo, `Tel. ${NEGOCIO.telefono}`, `${lang === "en" ? "Hours" : "Horario"} ${NEGOCIO.horario}`].map((v, i) => (
+              <span key={i}>{i > 0 && " · "}{v}</span>
             ))}
           </p>
         </div>

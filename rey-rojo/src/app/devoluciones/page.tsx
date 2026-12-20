@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalPage, { Dato } from "@/components/LegalPage";
+import LegalPage, { Dato, Revisar } from "@/components/LegalPage";
 import { NEGOCIO } from "@/lib/negocio";
 
 export const metadata: Metadata = { title: "Cancelaciones y devoluciones | Rey Rojo" };
@@ -15,8 +15,10 @@ export default function Devoluciones() {
 
       <h2>1. Cancelar antes del envío</h2>
       <p>
-        Si tu pedido todavía no sale a paquetería, puedes cancelarlo escribiéndonos a <Dato v={NEGOCIO.correo} /> o por
-        WhatsApp con tu número de pago. Te devolvemos el total, incluido el envío.
+        <Revisar>
+          Si tu pedido todavía no sale a paquetería, escríbenos lo antes posible a {NEGOCIO.correo} o por WhatsApp con tu
+          número de pago y revisamos si aún se puede cancelar. Si se cancela, te devolvemos el total, incluido el envío.
+        </Revisar>
       </p>
 
       <h2>2. Cancelar después de recibir tu pedido</h2>
@@ -29,12 +31,14 @@ export default function Devoluciones() {
         Por tratarse de alimentos, no podemos recibir productos abiertos o con el sello roto, salvo que tengan un defecto
         (ver el punto 3). Esta condición también aparece en tu carrito antes de pagar.
       </p>
-      <p>Envío de regreso: <Dato v={NEGOCIO.envioDeRegreso} />.</p>
+      <p>
+        <Revisar>Te indicaremos cómo enviarnos el producto de regreso y quién cubre ese envío según el caso.</Revisar>
+      </p>
 
       <h2>3. Producto dañado, incorrecto o caducado</h2>
       <p>
         Si tu pedido llega dañado, con un producto distinto al que pediste, incompleto o caducado, avísanos dentro de
-        los {NEGOCIO.diasReporteDanio} siguientes a la entrega con fotos del paquete y del producto. Tú eliges si
+        los <Dato v={NEGOCIO.diasReporteDanio} /> siguientes a la entrega con fotos del paquete y del producto. Tú eliges si
         prefieres que te enviemos el producto de nuevo sin costo o que te devolvamos tu dinero, incluido el envío.
       </p>
 
@@ -48,7 +52,7 @@ export default function Devoluciones() {
       <h2>5. Reembolsos</h2>
       <p>
         Una vez aprobada la cancelación o recibido el producto de vuelta, hacemos el reembolso dentro de los{" "}
-        {NEGOCIO.diasReembolso} siguientes, al mismo medio con el que pagaste a través de Mercado Pago. El tiempo en que
+        <Dato v={NEGOCIO.diasReembolso} /> siguientes, al mismo medio con el que pagaste a través de Mercado Pago. El tiempo en que
         se refleja en tu estado de cuenta depende de tu banco.
       </p>
 

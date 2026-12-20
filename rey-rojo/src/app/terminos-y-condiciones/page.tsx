@@ -77,8 +77,8 @@ export default function Terminos() {
       <h2>9. Atención y quejas</h2>
       <p>
         Para cualquier duda, aclaración o queja escríbenos a <Dato v={NEGOCIO.correo} />, llámanos al{" "}
-        <Dato v={NEGOCIO.telefono} /> o escríbenos por WhatsApp. Te responderemos lo antes posible, en un máximo de
-        3 días hábiles.
+        <Dato v={NEGOCIO.telefono} /> o escríbenos por WhatsApp. Te responderemos lo antes posible, en un máximo de{" "}
+        <Dato v={NEGOCIO.diasRespuesta} />.
       </p>
       <p>
         También puedes acudir a la Procuraduría Federal del Consumidor (Profeco), que es la autoridad competente en

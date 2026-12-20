@@ -283,7 +283,7 @@
 }
 
 /* Páginas legales y avisos del carrito */
-.legal-pending { background: var(--yellow, #f6c443); color: var(--ink); padding: 0 3px; }
+.legal-review { background: #7df9ff; color: var(--ink); padding: 0 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .footer-legal { grid-column: 1 / -1; margin-top: 40px; }
 .footer-legal nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .footer-legal a { color: var(--muted); font-size: 11px; font-weight: 600; text-decoration: none; }

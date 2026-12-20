@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalPage, { Contacto, Dato } from "@/components/LegalPage";
+import LegalPage, { Contacto, Dato, Revisar } from "@/components/LegalPage";
 import { NEGOCIO } from "@/lib/negocio";
 
 export const metadata: Metadata = { title: "Aviso de privacidad | Rey Rojo" };
@@ -47,14 +47,14 @@ export default function AvisoDePrivacidad() {
           cualquier momento que dejemos de enviártelas escribiendo a <Dato v={NEGOCIO.correo} />.
         </p>
       ) : (
-        <p>No usamos tus datos para enviarte publicidad ni los vendemos a nadie.</p>
+        <p><Revisar>No usamos tus datos para enviarte publicidad ni los vendemos a nadie.</Revisar></p>
       )}
 
       <h2>4. Con quién compartimos tus datos</h2>
       <p>Solo compartimos tus datos con quienes nos ayudan a completar tu compra, y únicamente para eso:</p>
       <ul>
         <li>Mercado Pago, para procesar tu pago.</li>
-        <li>La empresa de paquetería (<Dato v={NEGOCIO.paqueteria} />), para entregar tu pedido.</li>
+        <li>La empresa de paquetería que lleva tu pedido, para entregarlo.</li>
         <li>Sanity, el servicio donde guardamos de forma segura el registro de pedidos.</li>
         <li>Las autoridades competentes, cuando una ley nos obligue a hacerlo.</li>
       </ul>
