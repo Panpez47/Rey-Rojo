@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useReducer, useEffect, ReactNode } from "react";
+import { createContext, useContext, useReducer, useEffect, useState, ReactNode } from "react";
 
 export type CartProduct = {
   id: string; name: string; eyebrow: string; price: number; color: string; image?: string;
@@ -26,17 +26,18 @@ function cartReducer(state: CartState, action: CartAction): CartState {
   }
 }
 
-const CartContext = createContext<{ items: CartItem[]; count: number; total: number; add: (p: CartProduct) => void; update: (id: string, delta: number) => void; clear: () => void } | null>(null);
+const CartContext = createContext<{ items: CartItem[]; count: number; total: number; add: (p: CartProduct) => void; lastAdded: { product: CartProduct; tick: number } | null; update: (id: string, delta: number) => void; clear: () => void } | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, {}, () => {
     if (typeof window === "undefined") return {};
     try { const s = localStorage.getItem("rr-cart"); return s ? JSON.parse(s) : {}; } catch { return {}; }
   });
+  const [lastAdded, setLastAdded] = useState<{ product: CartProduct; tick: number } | null>(null);
   useEffect(() => { try { localStorage.setItem("rr-cart", JSON.stringify(state)); } catch {} }, [state]);
   const items: CartItem[] = Object.values(state).map(({ product, quantity }) => ({ ...product, quantity }));
   const count = items.reduce((s, i) => s + i.quantity, 0);
   const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
-  return <CartContext.Provider value={{ items, count, total, add: (p) => dispatch({ type: "ADD", product: p }), update: (id, delta) => dispatch({ type: "UPDATE", id, delta }), clear: () => dispatch({ type: "CLEAR" }) }}>{children}</CartContext.Provider>;
+  return <CartContext.Provider value={{ items, count, total, lastAdded, add: (p) => { dispatch({ type: "ADD", product: p }); setLastAdded(prev => ({ product: p, tick: (prev?.tick || 0) + 1 })); }, update: (id, delta) => dispatch({ type: "UPDATE", id, delta }), clear: () => dispatch({ type: "CLEAR" }) }}>{children}</CartContext.Provider>;
 }
 export function useCart() { const ctx = useContext(CartContext); if (!ctx) throw new Error("useCart"); return ctx; }

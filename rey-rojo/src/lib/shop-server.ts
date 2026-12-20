@@ -1,6 +1,7 @@
 import { SANITY_DATASET, SANITY_PROJECT_ID } from "@/lib/sanity";
+import { NEGOCIO } from "@/lib/negocio";
 
-export const SHIPPING_COST = 99;
+export const SHIPPING_COST = NEGOCIO.costoEnvio;
 const API = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2024-01-01/data`;
 
 export type OrderItem = { id: string; quantity: number };
@@ -10,7 +11,10 @@ export type Customer = {
 };
 export type DbProduct = { id: string; nombre: string; precio: number; disponible: boolean; stock: number | null };
 
-export const siteUrl = () => (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+// Dirección pública del sitio. Si SITE_URL no está configurada, usa la dirección con la que llegó la
+// solicitud, para que en el hosting no se quede apuntando a localhost (sin avisos de pago).
+export const siteUrl = (req?: Request) =>
+  (process.env.SITE_URL || (req ? new URL(req.url).origin : "") || "http://localhost:3000").replace(/\/$/, "");
 
 export async function getProducts(ids: string[]): Promise<DbProduct[]> {
   const query = `*[_type=="producto" && slug.current in $ids]{"id":slug.current,nombre,precio,"disponible":coalesce(disponible,true),"stock":stock}`;

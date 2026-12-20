@@ -3,6 +3,9 @@ import { ArrowRight, Minus, Plus, ShoppingBag, Truck, X } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useLang } from "@/contexts/LangContext";
 import { t } from "@/lib/i18n";
+import { NEGOCIO } from "@/lib/negocio";
+import { excedeTope, topeDe } from "@/lib/topes";
+import { FaWhatsapp } from "react-icons/fa6";
 import { useState } from "react";
 
 function fmt(v: number) { return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(v); }
@@ -15,6 +18,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState<Record<string, string>>({});
+  const [acepto, setAcepto] = useState(false);
   const en = lang === "en";
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => setForm(f => ({ ...f, [k]: e.target.value }));
   const fields: [string, string, string][] = [
@@ -28,16 +32,35 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
     ["estado", en ? "State" : "Estado", "address-level1"],
     ["referencias", en ? "Delivery notes (optional)" : "Referencias de entrega (opcional)", "off"],
   ];
-  const SHIPPING = 99;
+  const SHIPPING = NEGOCIO.costoEnvio;
+  // Si algún producto pasa su tope de piezas, el pedido es de mayoreo y se cotiza por WhatsApp.
+  const mayoreo = excedeTope(items);
+
+  const avisoMayoreo = (
+    <div className="wholesale-note" role={mayoreo.length ? "alert" : undefined}>
+      {mayoreo.length > 0 && (
+        <p className="wholesale-limit">
+          {en
+            ? <>For online orders we ship up to {mayoreo.map((i, n) => <span key={i.id}>{n > 0 && ", "}{topeDe(i.id)} of {i.name}</span>)}. For more pieces, let&apos;s quote shipping on WhatsApp.</>
+            : <>En línea enviamos hasta {mayoreo.map((i, n) => <span key={i.id}>{n > 0 && ", "}{topeDe(i.id)} piezas de {i.name}</span>)}. Para más piezas cotizamos el envío por WhatsApp.</>}
+        </p>
+      )}
+      <p>{en ? "For wholesale orders, please send us a WhatsApp to quote shipping." : "Si requieres pedidos de mayoreo por favor envíanos un WhatsApp para cotizar el envío."}</p>
+      <a className={mayoreo.length ? "button button-red checkout-button" : "text-link"} href={NEGOCIO.whatsappMayoreo} target="_blank" rel="noopener noreferrer">
+        <FaWhatsapp size={mayoreo.length ? 18 : 15} /> {en ? "Quote on WhatsApp" : "Cotizar por WhatsApp"}
+      </a>
+    </div>
+  );
 
   async function pay(e: React.FormEvent) {
     e.preventDefault();
+    if (mayoreo.length) return;
     setSending(true); setError("");
     try {
       const res = await fetch("/api/crear-pago", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: items.map(i => ({ id: i.id, quantity: i.quantity })), customer: form }),
+        body: JSON.stringify({ items: items.map(i => ({ id: i.id, quantity: i.quantity })), customer: form, aceptaTerminos: acepto }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || "Error");
@@ -66,13 +89,28 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
                 value={form[k] || ""} onChange={set(k)}
                 style={{ padding: "12px 14px", border: "1px solid var(--line)", font: "inherit", fontSize: 14 }} />
             ))}
+            <p className="checkout-legal">
+              {en
+                ? <>{NEGOCIO.marca} uses your details only to process, ship and invoice your order. Read our <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">privacy notice</a>. Being food, we can only take back unopened products, unless they arrive damaged. Need an invoice (CFDI)? Write to us after paying.</>
+                : <>{NEGOCIO.marca} usa tus datos solo para procesar, enviar y facturar tu pedido. Consulta nuestro <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">aviso de privacidad</a>. Por ser alimentos, solo recibimos devoluciones de productos cerrados, salvo que lleguen dañados. ¿Necesitas factura (CFDI)? Escríbenos después de pagar.</>}
+            </p>
+            <label className="checkout-accept">
+              <input type="checkbox" required checked={acepto} onChange={e => setAcepto(e.target.checked)} />
+              <span>
+                {en
+                  ? <>I have read and accept Rey Rojo&apos;s <a href="/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Terms and conditions</a>, <a href="/devoluciones" target="_blank" rel="noopener noreferrer">Returns policy</a> and <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</>
+                  : <>He leído y acepto los <a href="/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>, la <a href="/devoluciones" target="_blank" rel="noopener noreferrer">Política de devoluciones</a> y el <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Aviso de privacidad</a> de Rey Rojo.</>}
+              </span>
+            </label>
             <div className="total-row"><span>{en ? "Subtotal" : "Subtotal"}</span><strong>{fmt(total)}</strong></div>
             <div className="total-row"><span>{en ? "Shipping" : "Envío"}</span><strong>{fmt(SHIPPING)}</strong></div>
             <div className="total-row"><span>{txt.total}</span><strong>{fmt(total + SHIPPING)}</strong></div>
             {error && <p role="alert" style={{ color: "var(--red)", fontSize: 13, margin: 0 }}>{error}</p>}
-            <button className="button button-red checkout-button" type="submit" disabled={sending}>
-              {sending ? (en ? "Redirecting…" : "Redirigiendo…") : (en ? "Pay with Mercado Pago" : "Pagar con Mercado Pago")} <ArrowRight size={17} />
-            </button>
+            {mayoreo.length ? avisoMayoreo : (
+              <button className="button button-red checkout-button" type="submit" disabled={sending}>
+                {sending ? (en ? "Redirecting…" : "Redirigiendo…") : (en ? "Pay with Mercado Pago" : "Pagar con Mercado Pago")} <ArrowRight size={17} />
+              </button>
+            )}
           </form>
         ) : (
           <>
@@ -103,8 +141,9 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
             )}
             <div className="drawer-bottom">
               <div className="total-row"><span>{txt.total}</span><strong>{fmt(total)}</strong></div>
-              <p className="shipping-note"><Truck size={15} /> {txt.shipping}</p>
-              <button className="button button-red checkout-button" onClick={() => count && setStep("form")}>{txt.checkout} <ArrowRight size={17} /></button>
+              <p className="shipping-note"><Truck size={15} /> {en ? `Flat-rate shipping: ${fmt(SHIPPING)}` : `Envío fijo: ${fmt(SHIPPING)}`}</p>
+              {!mayoreo.length && <button className="button button-red checkout-button" onClick={() => count && setStep("form")}>{txt.checkout} <ArrowRight size={17} /></button>}
+              {count > 0 && avisoMayoreo}
             </div>
           </>
         )}
