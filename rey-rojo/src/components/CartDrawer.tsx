@@ -70,15 +70,15 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
             ))}
             <p className="checkout-legal">
               {en
-                ? <>{NEGOCIO.marca} uses your details only to process, ship and invoice your order. Read our <a href="/aviso-de-privacidad" target="_blank">privacy notice</a>. Being food, we can only take back unopened products, unless they arrive damaged. Need an invoice (CFDI)? Write to us after paying.</>
-                : <>{NEGOCIO.marca} usa tus datos solo para procesar, enviar y facturar tu pedido. Consulta nuestro <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a>. Por ser alimentos, solo recibimos devoluciones de productos cerrados, salvo que lleguen dañados. ¿Necesitas factura (CFDI)? Escríbenos después de pagar.</>}
+                ? <>{NEGOCIO.marca} uses your details only to process, ship and invoice your order. Read our <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">privacy notice</a>. Being food, we can only take back unopened products, unless they arrive damaged. Need an invoice (CFDI)? Write to us after paying.</>
+                : <>{NEGOCIO.marca} usa tus datos solo para procesar, enviar y facturar tu pedido. Consulta nuestro <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">aviso de privacidad</a>. Por ser alimentos, solo recibimos devoluciones de productos cerrados, salvo que lleguen dañados. ¿Necesitas factura (CFDI)? Escríbenos después de pagar.</>}
             </p>
             <label className="checkout-accept">
               <input type="checkbox" required checked={acepto} onChange={e => setAcepto(e.target.checked)} />
               <span>
                 {en
-                  ? <>I have read and accept the <a href="/terminos-y-condiciones" target="_blank">terms and conditions</a>, the <a href="/devoluciones" target="_blank">returns policy</a> and the <a href="/aviso-de-privacidad" target="_blank">privacy notice</a>.</>
-                  : <>He leído y acepto los <a href="/terminos-y-condiciones" target="_blank">términos y condiciones</a>, la <a href="/devoluciones" target="_blank">política de devoluciones</a> y el <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a>.</>}
+                  ? <>I have read and accept Rey Rojo&apos;s <a href="/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Terms and conditions</a>, <a href="/devoluciones" target="_blank" rel="noopener noreferrer">Returns policy</a> and <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</>
+                  : <>He leído y acepto los <a href="/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>, la <a href="/devoluciones" target="_blank" rel="noopener noreferrer">Política de devoluciones</a> y el <a href="/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Aviso de privacidad</a> de Rey Rojo.</>}
               </span>
             </label>
             <div className="total-row"><span>{en ? "Subtotal" : "Subtotal"}</span><strong>{fmt(total)}</strong></div>
