@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const payment = await res.json();
   if (payment.status !== "approved") return NextResponse.json({ ok: true });
 
-  const meta = payment.metadata as { order_id?: string; items?: OrderItem[]; customer?: Customer } | undefined;
+  const meta = payment.metadata as { order_id?: string; items?: OrderItem[]; customer?: Customer; terminos_aceptados?: string } | undefined;
   if (!meta?.items || !meta.customer) return NextResponse.json({ ok: true });
 
   // Transacción atómica: crear el pedido (el _id es único por pago, así un aviso repetido
@@ -37,6 +37,8 @@ export async function POST(req: Request) {
         cliente: meta.customer,
         productos: meta.items.map((i, n) => ({ _key: `i${n}`, productoId: i.id, cantidad: i.quantity })),
         fecha: new Date().toISOString(),
+        // Cuándo aceptó el cliente los términos y el aviso de privacidad (constancia de la compra).
+        terminosAceptados: meta.terminos_aceptados ?? null,
       },
     },
     ...meta.items.map((i) => ({

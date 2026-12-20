@@ -1,8 +1,17 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { useLang } from "@/contexts/LangContext";
 import { t } from "@/lib/i18n";
+import { NEGOCIO, pendiente } from "@/lib/negocio";
+
+const LEGAL_LINKS = [
+  { href: "/aviso-de-privacidad", label: "Aviso de privacidad", en: "Privacy notice" },
+  { href: "/terminos-y-condiciones", label: "Términos y condiciones", en: "Terms and conditions" },
+  { href: "/devoluciones", label: "Cancelaciones y devoluciones", en: "Cancellations and returns" },
+  { href: "/envios", label: "Envíos", en: "Shipping" },
+];
 
 export default function Footer() {
   const { lang } = useLang();
@@ -43,6 +52,18 @@ export default function Footer() {
             </a>
             <button>{txt.contact[1]}</button>
           </div>
+        </div>
+        <div className="footer-legal">
+          <nav aria-label="Legal">
+            {LEGAL_LINKS.map(({ href, label, en }) => (
+              <Link key={href} href={href}>{lang === "en" ? en : label}</Link>
+            ))}
+          </nav>
+          <p>
+            {[NEGOCIO.titular, NEGOCIO.domicilio, NEGOCIO.correo, NEGOCIO.telefono].map((v, i) => (
+              <span key={i}>{i > 0 && " · "}{pendiente(v) ? <mark className="legal-pending">{v}</mark> : v}</span>
+            ))}
+          </p>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Rey Rojo</span>

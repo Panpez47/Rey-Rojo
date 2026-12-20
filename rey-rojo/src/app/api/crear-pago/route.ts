@@ -8,10 +8,11 @@ export async function POST(req: Request) {
   const token = process.env.MP_ACCESS_TOKEN;
   if (!token) return NextResponse.json({ error: "Pagos no configurados" }, { status: 500 });
 
-  let body: { items?: OrderItem[]; customer?: Customer };
+  let body: { items?: OrderItem[]; customer?: Customer; aceptaTerminos?: boolean };
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Solicitud inválida" }, { status: 400 }); }
-  const { items, customer } = body;
+  const { items, customer, aceptaTerminos } = body;
 
+  if (aceptaTerminos !== true) return NextResponse.json({ error: "Acepta los términos y el aviso de privacidad para continuar" }, { status: 400 });
   if (!Array.isArray(items) || !items.length || items.length > 30) return NextResponse.json({ error: "Carrito vacío" }, { status: 400 });
   if (!customer || REQUIRED.some((k) => !String(customer[k] ?? "").trim())) return NextResponse.json({ error: "Faltan datos de envío" }, { status: 400 });
   if (!/^\S+@\S+\.\S+$/.test(customer.email)) return NextResponse.json({ error: "Correo inválido" }, { status: 400 });
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
       items: mpItems,
       payer: { name: customer.nombre, email: customer.email, phone: { number: customer.telefono } },
       external_reference: orderId,
-      metadata: { order_id: orderId, items: clean, customer },
+      metadata: { order_id: orderId, items: clean, customer, terminos_aceptados: new Date().toISOString() },
       back_urls: { success: `${base}/pago?estado=exito`, pending: `${base}/pago?estado=pendiente`, failure: `${base}/pago?estado=fallido` },
       ...(isLocal ? {} : { auto_return: "approved", notification_url: `${base}/api/webhook-mp` }),
     }),

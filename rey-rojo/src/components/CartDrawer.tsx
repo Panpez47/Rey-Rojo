@@ -3,6 +3,7 @@ import { ArrowRight, Minus, Plus, ShoppingBag, Truck, X } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useLang } from "@/contexts/LangContext";
 import { t } from "@/lib/i18n";
+import { NEGOCIO } from "@/lib/negocio";
 import { useState } from "react";
 
 function fmt(v: number) { return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(v); }
@@ -15,6 +16,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState<Record<string, string>>({});
+  const [acepto, setAcepto] = useState(false);
   const en = lang === "en";
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => setForm(f => ({ ...f, [k]: e.target.value }));
   const fields: [string, string, string][] = [
@@ -37,7 +39,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
       const res = await fetch("/api/crear-pago", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: items.map(i => ({ id: i.id, quantity: i.quantity })), customer: form }),
+        body: JSON.stringify({ items: items.map(i => ({ id: i.id, quantity: i.quantity })), customer: form, aceptaTerminos: acepto }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || "Error");
@@ -66,6 +68,19 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
                 value={form[k] || ""} onChange={set(k)}
                 style={{ padding: "12px 14px", border: "1px solid var(--line)", font: "inherit", fontSize: 14 }} />
             ))}
+            <p className="checkout-legal">
+              {en
+                ? <>{NEGOCIO.marca} uses your details only to process, ship and invoice your order. Read our <a href="/aviso-de-privacidad" target="_blank">privacy notice</a>. Being food, we can only take back unopened products, unless they arrive damaged. Need an invoice (CFDI)? Write to us after paying.</>
+                : <>{NEGOCIO.marca} usa tus datos solo para procesar, enviar y facturar tu pedido. Consulta nuestro <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a>. Por ser alimentos, solo recibimos devoluciones de productos cerrados, salvo que lleguen dañados. ¿Necesitas factura (CFDI)? Escríbenos después de pagar.</>}
+            </p>
+            <label className="checkout-accept">
+              <input type="checkbox" required checked={acepto} onChange={e => setAcepto(e.target.checked)} />
+              <span>
+                {en
+                  ? <>I have read and accept the <a href="/terminos-y-condiciones" target="_blank">terms and conditions</a>, the <a href="/devoluciones" target="_blank">returns policy</a> and the <a href="/aviso-de-privacidad" target="_blank">privacy notice</a>.</>
+                  : <>He leído y acepto los <a href="/terminos-y-condiciones" target="_blank">términos y condiciones</a>, la <a href="/devoluciones" target="_blank">política de devoluciones</a> y el <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a>.</>}
+              </span>
+            </label>
             <div className="total-row"><span>{en ? "Subtotal" : "Subtotal"}</span><strong>{fmt(total)}</strong></div>
             <div className="total-row"><span>{en ? "Shipping" : "Envío"}</span><strong>{fmt(SHIPPING)}</strong></div>
             <div className="total-row"><span>{txt.total}</span><strong>{fmt(total + SHIPPING)}</strong></div>

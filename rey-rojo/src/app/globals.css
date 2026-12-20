@@ -233,3 +233,28 @@
     .cart-drawer { padding: 28px 21px 21px; }
   }
 }
+
+/* Páginas legales y avisos del carrito */
+.legal-pending { background: var(--yellow, #f6c443); color: var(--ink); padding: 0 3px; }
+.footer-legal { grid-column: 1 / -1; margin-top: 40px; }
+.footer-legal nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer-legal a { color: var(--muted); font-size: 11px; font-weight: 600; text-decoration: none; }
+.footer-legal a:hover { color: var(--red); }
+.footer-legal p { margin: 12px 0 0; font-size: 11px; }
+.checkout-legal { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.checkout-legal a, .checkout-accept a { color: var(--ink); }
+.checkout-accept { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.5; cursor: pointer; }
+.checkout-accept input { margin-top: 3px; accent-color: var(--red); }
+.legal-page { min-height: 100vh; background: var(--paper); }
+.legal-header { border-bottom: 1px solid var(--line); }
+.legal-header .container { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+.legal-body { max-width: 780px; padding-top: 56px; padding-bottom: 40px; }
+.legal-body h1 { margin: 0 0 8px; font-family: "Bowlby One SC", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; }
+.legal-updated { margin: 0 0 32px; color: var(--muted); font-size: 12px; }
+.legal-body h2 { margin: 36px 0 10px; font-size: 18px; }
+.legal-body p, .legal-body li { color: var(--ink); font-size: 14px; line-height: 1.75; }
+.legal-body ul, .legal-body ol { padding-left: 22px; }
+.legal-body a { color: var(--red); }
+.legal-footer { max-width: 780px; display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 24px; padding-bottom: 56px; border-top: 1px solid var(--line); }
+.legal-footer a { color: var(--muted); font-size: 12px; text-decoration: none; }
+.legal-footer a:hover { color: var(--red); }
