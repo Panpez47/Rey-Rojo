@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { Customer, OrderItem, SHIPPING_COST, getProducts, siteUrl } from "@/lib/shop-server";
+import { excedeTope } from "@/lib/topes";
 
 const REQUIRED: (keyof Customer)[] = ["nombre", "email", "telefono", "calle", "colonia", "cp", "ciudad", "estado"];
 
@@ -19,6 +20,8 @@ export async function POST(req: Request) {
 
   const clean = items.map((i) => ({ id: String(i.id), quantity: Math.floor(Number(i.quantity)) }));
   if (clean.some((i) => !(i.quantity >= 1 && i.quantity <= 99))) return NextResponse.json({ error: "Cantidad inválida" }, { status: 400 });
+  // Pedidos de mayoreo: pasan el tope de piezas de algún producto y el envío se cotiza por WhatsApp.
+  if (excedeTope(clean).length) return NextResponse.json({ error: "Para pedidos de mayoreo escríbenos por WhatsApp para cotizar el envío" }, { status: 400 });
 
   // Precios y disponibilidad siempre desde Sanity, nunca desde el navegador.
   const products = await getProducts(clean.map((i) => i.id));

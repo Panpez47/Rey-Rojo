@@ -20,27 +20,34 @@ export default function Envios() {
         total que pagas en Mercado Pago.
       </p>
 
-      <h2>3. Cuánto tarda</h2>
+      <h2>3. Pedidos de mayoreo</h2>
+      <p>
+        El costo fijo aplica a pedidos de hasta cierto número de piezas por producto. Si tu pedido pasa de ese número, el
+        carrito te lo indica y cotizamos el envío contigo por{" "}
+        <a href={NEGOCIO.whatsappMayoreo} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+      </p>
+
+      <h2>4. Cuánto tarda</h2>
       <p>
         Preparamos tu pedido en <Dato v={NEGOCIO.tiempoPreparacion} /> después de que se aprueba tu pago. Ya enviado,
         llega en <Dato v={NEGOCIO.tiempoEntrega} />, según tu ubicación. Son tiempos estimados: la paquetería puede
         tardar más en temporadas altas o en zonas de difícil acceso.
       </p>
 
-      <h2>4. Paquetería y seguimiento</h2>
+      <h2>5. Paquetería y seguimiento</h2>
       <p>
         Enviamos con <Dato v={NEGOCIO.paqueteria} />. Cuando tu pedido salga te mandamos el número de guía por correo o
         WhatsApp para que puedas rastrearlo.
       </p>
 
-      <h2>5. Datos de entrega</h2>
+      <h2>6. Datos de entrega</h2>
       <p>
         Revisa que tu domicilio esté completo y correcto antes de pagar. Si nos das un domicilio equivocado y el paquete
         regresa, te contactaremos para acordar un nuevo envío. Si necesitas corregir tu domicilio, escríbenos lo antes
         posible a <Dato v={NEGOCIO.correo} />.
       </p>
 
-      <h2>6. Si el paquete llega dañado o no llega</h2>
+      <h2>7. Si el paquete llega dañado o no llega</h2>
       <p>
         Si tu paquete llega dañado o pasa el tiempo estimado y no lo has recibido, escríbenos. Revisamos con la
         paquetería y, si se perdió o se dañó, te enviamos el pedido de nuevo o te devolvemos tu dinero, como se explica

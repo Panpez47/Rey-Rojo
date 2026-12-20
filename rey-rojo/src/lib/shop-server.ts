@@ -1,6 +1,7 @@
 import { SANITY_DATASET, SANITY_PROJECT_ID } from "@/lib/sanity";
+import { NEGOCIO } from "@/lib/negocio";
 
-export const SHIPPING_COST = 99;
+export const SHIPPING_COST = NEGOCIO.costoEnvio;
 const API = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2024-01-01/data`;
 
 export type OrderItem = { id: string; quantity: number };

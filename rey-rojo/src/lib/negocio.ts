@@ -19,6 +19,10 @@ export const NEGOCIO = {
   whatsapp: "https://wa.me/523313048009",
 
   // Envíos
+  // Costo fijo del envío por pedido, en pesos. Lo usan el carrito, el cobro y la política de envíos.
+  costoEnvio: 199,
+  // WhatsApp para cotizar pedidos de mayoreo (se abre con un mensaje ya escrito).
+  whatsappMayoreo: "https://wa.me/523313048009?text=" + encodeURIComponent("Hola, quiero cotizar un pedido de mayoreo de Rey Rojo."),
   zonasEnvio: "[POR COMPLETAR: zonas a las que se envía, por ejemplo toda la República Mexicana]",
   paqueteria: "[POR COMPLETAR: paquetería que se usa]",
   tiempoPreparacion: "[POR COMPLETAR: días hábiles para preparar el pedido]",
