@@ -201,6 +201,18 @@
   .success-icon { width: 62px; height: 62px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); border-radius: 50%; }
   .order-success h3 { margin: 24px 0 13px; font-size: 27px; line-height: 1; font-weight: 400; font-family: "Bowlby One SC", sans-serif; }
   .order-success p { max-width: 340px; color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 28px; }
+  .cart-fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 10px; background: var(--red); color: #fff; border: 0; padding: 14px 20px; font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(186,8,20,.4); }
+  .cart-fab b { background: #fff; color: var(--red); min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 12px; }
+  .cart-fab:hover { background: var(--red-deep); }
+  .cart-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 45; display: flex; align-items: center; gap: 16px; background: var(--ink); color: #fff; padding: 14px 16px 14px 20px; width: min(460px, calc(100vw - 32px)); box-shadow: 0 16px 44px rgba(0,0,0,.35); border-left: 4px solid var(--yellow); animation: toast-in .35s cubic-bezier(.2,.9,.3,1.2); }
+  .cart-toast-text { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+  .cart-toast-text small { display: block; color: var(--yellow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+  .cart-toast-text span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-toast button.go { background: var(--red); color: #fff; border: 0; padding: 11px 16px; font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .cart-toast button.go:hover { background: var(--red-deep); }
+  .cart-toast button.x { background: none; border: 0; color: rgba(255,255,255,.6); font-size: 20px; line-height: 1; padding: 0 2px; }
+  @keyframes toast-in { from { transform: translate(-50%, 24px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  @media (max-width: 950px) { .cart-fab { right: 14px; bottom: 14px; } .cart-toast { bottom: 14px; } }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes slide-in { from { transform: translateX(35px); opacity: .8; } to { transform: translateX(0); opacity: 1; } }
   @media (max-width: 950px) {
@@ -246,6 +258,27 @@
     .footer-links { margin-top: 45px; }
     .footer-bottom { margin-top: 49px; }
     .cart-drawer { padding: 28px 21px 21px; }
+    .announcement { height: auto; min-height: 34px; padding: 8px 14px; flex-wrap: wrap; gap: 3px 12px; text-align: center; font-size: 9px; letter-spacing: .12em; line-height: 1.4; }
+    .announcement-dot { display: none; }
+    .section-head h2, .why-head h2 { font-size: 36px; }
+    .story-copy h2, .newsletter-inner h2 { font-size: 34px; }
+    .product-card { display: flex; flex-direction: column; }
+    .product-info { padding: 16px 13px 15px; flex: 1; display: flex; flex-direction: column; }
+    .product-buy { margin-top: auto; }
+    .product-info p { margin-bottom: 14px; }
+    .product-info h3 { font-size: 13px; letter-spacing: -.03em; }
+    .product-info p { font-size: 11px; min-height: 0; }
+    .product-eyebrow { min-height: 0; margin-bottom: 4px; }
+    .product-badge, .product-index { top: 10px; }
+    .product-badge { left: 10px; font-size: 8px; }
+    .product-index { right: 10px; }
+    .product-buy strong { font-size: 15px; }
+    .products-foot { gap: 14px; }
+    .story-note { left: 25px; }
+    .quote-section { padding: 90px 25px; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+    .cart-toast { padding: 12px 12px 12px 16px; gap: 10px; }
+    .cart-toast button.go { padding: 10px 12px; }
   }
 }
 
