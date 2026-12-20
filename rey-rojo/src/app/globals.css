@@ -258,3 +258,8 @@
 .legal-footer { max-width: 780px; display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 24px; padding-bottom: 56px; border-top: 1px solid var(--line); }
 .legal-footer a { color: var(--muted); font-size: 12px; text-decoration: none; }
 .legal-footer a:hover { color: var(--red); }
+.wholesale-note { margin-top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.wholesale-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.wholesale-note .wholesale-limit { color: var(--red); font-weight: 700; font-size: 12px; }
+.wholesale-note a.button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none; }
+.wholesale-note a.text-link { text-decoration: none; }
