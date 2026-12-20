@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   }
   mpItems.push({ id: "envio", title: "Envío", quantity: 1, unit_price: SHIPPING_COST, currency_id: "MXN" });
 
-  const base = siteUrl();
+  const base = siteUrl(req);
   const isLocal = base.includes("localhost");
   const orderId = randomUUID();
 
@@ -46,6 +46,7 @@ export async function POST(req: Request) {
       items: mpItems,
       payer: { name: customer.nombre, email: customer.email, phone: { number: customer.telefono } },
       external_reference: orderId,
+      statement_descriptor: "REY ROJO",
       metadata: { order_id: orderId, items: clean, customer, terminos_aceptados: new Date().toISOString() },
       back_urls: { success: `${base}/pago?estado=exito`, pending: `${base}/pago?estado=pendiente`, failure: `${base}/pago?estado=fallido` },
       ...(isLocal ? {} : { auto_return: "approved", notification_url: `${base}/api/webhook-mp` }),

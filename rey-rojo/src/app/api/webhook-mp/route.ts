@@ -18,6 +18,12 @@ export async function POST(req: Request) {
   const res = await fetch(`https://api.mercadopago.com/v1/payments/${paymentId}`, { headers: { Authorization: `Bearer ${token}` } });
   if (!res.ok) return NextResponse.json({ error: "payment lookup failed" }, { status: 502 });
   const payment = await res.json();
+  // Si un pago ya registrado se reembolsa, se cancela o tiene contracargo, se actualiza el estado del pedido.
+  if (["refunded", "charged_back", "cancelled"].includes(payment.status)) {
+    const r = await mutate([{ patch: { query: `*[_id=="pedido-${String(payment.id).replace(/[^0-9]/g, "")}"]`, set: { estado: payment.status } } }]);
+    if (!r.ok) return NextResponse.json({ error: "no se pudo actualizar" }, { status: 500 });
+    return NextResponse.json({ ok: true });
+  }
   if (payment.status !== "approved") return NextResponse.json({ ok: true });
 
   const meta = payment.metadata as { order_id?: string; items?: OrderItem[]; customer?: Customer; terminos_aceptados?: string } | undefined;
